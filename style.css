@@ -1,36 +1,50 @@
 body {
   font-family: Arial;
-  background-color: lightgray;
-  margin: 20px;
+  background-color: #f1f5f9;
+  margin: 0;
 }
 
-h1 {
+header {
+  background-color: #24547a;
+  color: white;
   text-align: center;
+  padding: 30px;
+}
+
+header h1 {
+  margin: 0;
+}
+
+header h2 {
+  margin: 10px;
 }
 
 .container {
   width: 80%;
-  margin: auto;
+  margin: 30px auto;
 }
 
 .card {
   background-color: white;
-  padding: 20px;
-  margin: 10px;
-  text-align: center;
+  padding: 25px;
+  margin: 20px 0;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px lightgray;
 }
 
-a {
-  color: blue;
+.card h2 {
+  color: #24547a;
 }
 
-table {
-  border-collapse: separate;
-  border-spacing: 25px 0;
+.card a {
+  display: inline-block;
+  background-color: #24547a;
+  color: white;
+  padding: 10px 20px;
+  text-decoration: none;
+  border-radius: 5px;
 }
 
-th,
-td {
-  padding: 8px;
-  text-align: left;
+.card a:hover {
+  background-color: #163b59;
 }

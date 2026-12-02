@@ -21,6 +21,25 @@ if (isset($_POST["submit"])) {
     }
 }
 
+// Check out visitor
+if (isset($_POST["checkout"])) {
+
+    $record_id = $_POST["record_id"];
+
+    $sql = "UPDATE entry_records
+            SET exit_time = NOW()
+            WHERE record_id = ?";
+
+    $stmt = $conn->prepare($sql);
+    $stmt->bind_param("i", $record_id);
+
+    if ($stmt->execute()) {
+        echo "Visitor checked out successfully!";
+    } else {
+        echo "Error checking out visitor";
+    }
+}
+
 // Get all visitors
 $result = $conn->query("SELECT * FROM visitors");
 
@@ -63,16 +82,17 @@ $records = $conn->query("SELECT * FROM entry_records WHERE exit_time IS NULL");
 
     </form>
 
-    <br><br><br>
+    <br>
 
     <h2>Current Visitors</h2>
 
-    <table>
+    <table style="border-spacing: 15px 0;">
 
         <tr>
-            <th>Record ID</th>
-            <th>Visitor ID</th>
+            <th style="padding-right: 30px;">Record ID</th>
+            <th style="padding-right: 30px;">Visitor ID</th>
             <th>Entry Time</th>
+            <th>Action</th>
         </tr>
 
         <?php while ($row = $records->fetch_assoc()) { ?>
@@ -81,6 +101,16 @@ $records = $conn->query("SELECT * FROM entry_records WHERE exit_time IS NULL");
                 <td><?php echo $row["record_id"]; ?></td>
                 <td><?php echo $row["visitor_id"]; ?></td>
                 <td><?php echo $row["entry_time"]; ?></td>
+                <td>
+                    <form method="POST">
+                        <input type="hidden" name="record_id"
+                               value="<?php echo $row["record_id"]; ?>">
+
+                        <button type="submit" name="checkout">
+                            Check Out
+                        </button>
+                    </form>
+                </td>
             </tr>
 
         <?php } ?>
@@ -93,3 +123,4 @@ $records = $conn->query("SELECT * FROM entry_records WHERE exit_time IS NULL");
 
 </body>
 </html>
+Z
